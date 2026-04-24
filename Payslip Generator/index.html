@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    
+    <!-- Primary Meta Tags -->
+    <title>Pay Slip Generator | K&D Management Services - Auto Payslip Creation Tool</title>
+    <meta name="title" content="Pay Slip Generator | K&D Management Services - Auto Payslip Creation Tool">
+    <meta name="description" content="Professional automated pay slip generator for K&D Management Services. Upload Excel payroll data and instantly generate individual PDF payslips with EPF, ETF, and tax breakdowns. Free, fast, and secure.">
+    <meta name="keywords" content="pay slip generator, payslip maker, payroll automation, K&D pay slips, EPF ETF calculation, salary slip, Sri Lanka payroll, PDF payslip generator, free payslip tool, excel to payslip">
+    <meta name="author" content="INFLUXYN by YAGI Influx Solutions">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#0f3b64">
+    <meta name="msapplication-TileColor" content="#0f3b64">
+    <meta name="msapplication-config" content="none">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://influxyn.online/pay-slip-generator">
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/logo.jpeg">
+    <link rel="icon" type="image/jpeg" sizes="192x192" href="assets/logo.jpeg">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo.jpeg">
+    <link rel="mask-icon" href="assets/logo.jpeg" color="#0f3b64">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://influxyn.online/pay-slip-generator">
+    <meta property="og:title" content="K&D Pay Slip Generator - Automated Payroll PDF Tool">
+    <meta property="og:description" content="Professional automated pay slip generator for K&D Management Services. Upload Excel payroll data and instantly generate individual PDF payslips with EPF, ETF, and tax breakdowns.">
+    <meta property="og:image" content="https://influxyn.online/assets/logo.jpeg">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="K&D Management Services Logo - Pay Slip Generator">
+    <meta property="og:site_name" content="K&D Pay Slip System">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:publisher" content="https://influxyn.online">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://influxyn.online/pay-slip-generator">
+    <meta name="twitter:title" content="K&D Pay Slip Generator - Automated Payroll PDF Tool">
+    <meta name="twitter:description" content="Professional automated pay slip generator for K&D Management Services. Upload Excel payroll data and instantly generate individual PDF payslips with EPF, ETF, and tax breakdowns.">
+    <meta name="twitter:image" content="https://influxyn.online/assets/logo.jpeg">
+    <meta name="twitter:image:alt" content="K&D Management Services Logo - Pay Slip Generator">
+    <meta name="twitter:site" content="@influxyn">
+    <meta name="twitter:creator" content="@influxyn">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "K&D Pay Slip Generator",
+        "url": "https://influxyn.online/pay-slip-generator",
+        "image": "https://influxyn.online/assets/logo.jpeg",
+        "description": "Professional automated pay slip generator for K&D Management Services. Upload Excel payroll data and instantly generate individual PDF payslips.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "LKR"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "INFLUXYN by YAGI Influx Solutions",
+            "url": "https://influxyn.online",
+            "logo": "https://influxyn.online/assets/logo.jpeg"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "INFLUXYN by YAGI Influx Solutions",
+            "url": "https://influxyn.online"
+        },
+        "about": {
+            "@type": "Thing",
+            "name": "Payroll Management"
+        },
+        "featureList": "Automated PDF generation, EPF ETF calculations, Excel data processing, Bulk payslip download"
+    }
+    </script>
+    
+    <!-- Additional Structured Data for Local Business -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "K&D Management Services (PVT) LTD.",
+        "url": "https://influxyn.online",
+        "logo": "https://influxyn.online/assets/logo.jpeg",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "availableLanguage": ["English", "Sinhala", "Tamil"]
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "LK"
+        }
+    }
+    </script>
+    
+    <!-- Preconnect and Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets and Scripts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <style>
+        :root {
+            --blue-900: #0b1e33;
+            --blue-800: #0c2b4a;
+            --blue-700: #0f3b64;
+            --blue-600: #12508a;
+            --blue-500: #1a6ac7;
+            --blue-400: #3b8ef0;
+            --blue-300: #6fb0f8;
+            --blue-200: #a8d1fc;
+            --blue-100: #d6e9fd;
+            --blue-50: #eef5fc;
+            --blue-25: #f6faff;
+            --surface: #ffffff;
+            --surface-alt: #f8fafd;
+            --glass: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-xs: 0 1px 2px rgba(11, 30, 51, 0.06);
+            --shadow-sm: 0 2px 8px rgba(11, 30, 51, 0.08);
+            --shadow-md: 0 8px 24px rgba(11, 30, 51, 0.12);
+            --shadow-lg: 0 16px 40px rgba(11, 30, 51, 0.16);
+            --shadow-xl: 0 24px 56px rgba(11, 30, 51, 0.2);
+            --shadow-inner: inset 0 1px 3px rgba(11, 30, 51, 0.08);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-2xl: 40px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(160deg, #e8f0fa 0%, #dce6f4 25%, #eef3fa 50%, #e4ecf7 75%, #f0f5fc 100%);
+            background-attachment: fixed;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 28px 20px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Subtle animated background shimmer */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(59, 142, 240, 0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 70%, rgba(18, 80, 138, 0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 50%, rgba(111, 176, 248, 0.04) 0%, transparent 60%);
+            animation: bgShimmer 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShimmer {
+            0% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.06);
+            }
+        }
+
+        .container {
+            max-width: 1320px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Main Card Panel ── */
+        .card-panel {
+            background: var(--surface);
+            border-radius: var(--radius-2xl);
+            padding: 32px 36px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-lg), var(--shadow-xs);
+            border: 1px solid rgba(200, 215, 235, 0.6);
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow var(--transition);
+        }
+
+        .card-panel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0f3b64, #1a6ac7, #3b8ef0, #6fb0f8, #3b8ef0, #1a6ac7, #0f3b64);
+            background-size: 200% 100%;
+            animation: gradientFlow 5s ease-in-out infinite;
+            border-radius: 4px 4px 0 0;
+        }
+
+        @keyframes gradientFlow {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .card-panel:hover {
+            box-shadow: var(--shadow-xl), var(--shadow-xs);
+        }
+
+        /* ── Typography ── */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--blue-800);
+            letter-spacing: -0.4px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        h1 i {
+            color: var(--blue-500);
+            background: linear-gradient(135deg, #eef5fc, #d6e9fd);
+            padding: 14px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition);
+        }
+
+        h1 i:hover {
+            transform: scale(1.08) rotate(-3deg);
+        }
+
+        .subtitle {
+            color: #4a6688;
+            font-size: 1rem;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--blue-500);
+            padding-left: 20px;
+            font-weight: 500;
+            line-height: 1.5;
+            background: linear-gradient(90deg, rgba(238, 245, 252, 0.7), transparent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ── Drop Zone ── */
+        .drop-zone {
+            border: 2.5px dashed #b8cee8;
+            border-radius: var(--radius-xl);
+            padding: 44px 24px;
+            text-align: center;
+            background: linear-gradient(180deg, #fafcff 0%, #f3f8fd 50%, #eef5fc 100%);
+            transition: all var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drop-zone::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(59, 142, 240, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            transition: opacity var(--transition);
+            opacity: 0;
+        }
+
+        .drop-zone:hover {
+            border-color: var(--blue-600);
+            background: linear-gradient(180deg, #f6faff 0%, #eef5fc 50%, #e2effa 100%);
+            box-shadow: var(--shadow-md), inset 0 0 0 2px rgba(26, 106, 199, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .drop-zone:hover::before {
+            opacity: 1;
+        }
+
+        .drop-zone.drag-over {
+            border-color: var(--blue-500);
+            background: linear-gradient(180deg, #eef6fd 0%, #e0edf9 50%, #d4e6f7 100%);
+            box-shadow: var(--shadow-lg), inset 0 0 0 3px rgba(26, 106, 199, 0.12);
+            transform: scale(1.01);
+        }
+
+        .drop-zone i {
+            font-size: 4rem;
+            color: var(--blue-500);
+            margin-bottom: 14px;
+            filter: drop-shadow(0 4px 8px rgba(18, 80, 138, 0.15));
+            transition: transform var(--transition);
+        }
+
+
+
+        .drop-zone h4 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--blue-800);
+            margin-bottom: 6px;
+        }
+
+        .drop-zone p {
+            color: #5a7394;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .file-label-btn {
+            background: linear-gradient(135deg, #0f3b64 0%, #12508a 40%, #0f3b64 100%);
+            background-size: 200% 100%;
+            color: white;
+            padding: 13px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 18px 0 14px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            letter-spacing: 0.2px;
+            box-shadow: 0 6px 20px rgba(15, 59, 100, 0.3), var(--shadow-xs);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-label-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.15) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: btnShine 3s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+
+            0%,
+            100% {
+                background-position: 200% 50%;
+            }
+
+            50% {
+                background-position: -200% 50%;
+            }
+        }
+
+        .file-label-btn:hover {
+            background: linear-gradient(135deg, #12508a 0%, #1a6ac7 40%, #12508a 100%);
+            background-size: 200% 100%;
+            box-shadow: 0 10px 28px rgba(15, 59, 100, 0.4), var(--shadow-sm);
+            transform: translateY(-3px);
+        }
+
+        .file-label-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(15, 59, 100, 0.35);
+        }
+
+        .sample-link {
+            color: var(--blue-600);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 6px 18px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .sample-link:hover {
+            color: var(--blue-700);
+        }
+
+        .sample-link i {
+            margin-right: 6px;
+            font-size: 1rem;
+        }
+
+        /* ── Progress Panel ── */
+        .progress-panel {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 24px 32px;
+            margin: 22px 0;
+            display: none;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(200, 215, 235, 0.5);
+            animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-panel h3 {
+            font-weight: 700;
+            color: var(--blue-800);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-panel h3 i {
+            color: var(--blue-500);
+            animation: spinSlow 2s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e8eef7;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 16px 0;
+            box-shadow: var(--shadow-inner);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0f3b64, #1a6ac7, #3b8ef0, #1a6ac7);
+            background-size: 200% 100%;
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: progressGlow 2s ease-in-out infinite;
+            box-shadow: 0 0 16px rgba(26, 106, 199, 0.35);
+        }
+
+        @keyframes progressGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 12px rgba(26, 106, 199, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 24px rgba(26, 106, 199, 0.55);
+            }
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 18px 0;
+        }
+
+        .stat-badge {
+            background: linear-gradient(135deg, #f6faff, #eef5fc);
+            padding: 16px 26px;
+            border-radius: var(--radius-lg);
+            flex: 1;
+            min-width: 140px;
+            border: 1px solid rgba(180, 200, 225, 0.5);
+            box-shadow: var(--shadow-xs);
+            transition: all var(--transition);
+        }
+
+        .stat-badge:hover {
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+            border-color: var(--blue-300);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--blue-800);
+            letter-spacing: -0.5px;
+        }
+
+        .stat-badge .stat-label {
+            font-size: 0.85rem;
+            color: #5a7394;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--blue-700);
+            border: none;
+            padding: 13px 30px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-size: 0.95rem;
+            letter-spacing: 0.2px;
+            box-shadow: 0 6px 18px rgba(15, 59, 100, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: btnShine 3s ease-in-out infinite;
+        }
+
+        .btn:hover {
+            background: var(--blue-600);
+            box-shadow: 0 10px 26px rgba(15, 59, 100, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 10px rgba(15, 59, 100, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #0a3b27, #155e3f, #0a3b27);
+            background-size: 200% 100%;
+            box-shadow: 0 6px 18px rgba(10, 59, 39, 0.3);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #155e3f, #1f7a52, #155e3f);
+            background-size: 200% 100%;
+            box-shadow: 0 10px 26px rgba(10, 59, 39, 0.4);
+        }
+
+        .btn-outline {
+            background: var(--surface);
+            color: var(--blue-700);
+            border: 2px solid #c8d8ec;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .btn-outline:hover {
+            background: #f6faff;
+            border-color: var(--blue-400);
+            box-shadow: var(--shadow-sm);
+            color: var(--blue-600);
+        }
+
+        /* ── Employee Preview Grid ── */
+        #employeePreviewArea h3 {
+            font-weight: 700;
+            color: var(--blue-800);
+            font-size: 1.15rem;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #employeePreviewArea h3 i {
+            color: var(--blue-500);
+            font-size: 1.3rem;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .emp-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(200, 215, 235, 0.5);
+            transition: all var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emp-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #1a6ac7, #3b8ef0, #6fb0f8);
+            border-radius: 0 4px 4px 0;
+            transition: all var(--transition);
+        }
+
+        .emp-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+            border-color: var(--blue-300);
+        }
+
+        .emp-card:hover::before {
+            width: 5px;
+            box-shadow: 0 0 14px rgba(26, 106, 199, 0.3);
+        }
+
+        .emp-card:active {
+            transform: translateY(-1px);
+        }
+
+        .emp-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #1a2f44;
+            letter-spacing: -0.2px;
+        }
+
+        .emp-id {
+            font-size: 0.82rem;
+            color: #6b7f99;
+            margin: 6px 0;
+            font-weight: 500;
+        }
+
+        .badge-status {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .net-badge {
+            background: #eef5fc;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--blue-800);
+            border: 1px solid #d0e0f2;
+        }
+
+        .pdf-badge {
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ── Hidden Render Area ── */
+        .hidden-render-area {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            width: 800px;
+            background: white;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ── Premium Payslip Design ── */
+        .payslip-pro {
+            width: 800px;
+            background: #ffffff;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #1f2a44;
+            border: 1px solid #d0dce8;
+            box-shadow: 0 8px 30px rgba(11, 30, 51, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .ps-header {
+            background: linear-gradient(180deg, #f9fbfe 0%, #f3f7fc 100%);
+            border-bottom: 2px solid #d4e0ee;
+            padding: 22px 30px 16px 30px;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .company {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #0c4a6e;
+            letter-spacing: -0.3px;
+        }
+
+        .month-badge {
+            background: #e7eff9;
+            padding: 7px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #0f3b64;
+            border: 1px solid #cdddec;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px 24px;
+            margin: 14px 0 8px;
+        }
+
+        .info-item .label {
+            font-weight: 600;
+            color: #4a6688;
+            width: 105px;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .info-item .value {
+            font-weight: 700;
+            color: #0f2b3f;
+            font-size: 0.95rem;
+        }
+
+        .work-stats {
+            display: flex;
+            gap: 36px;
+            margin-top: 12px;
+            font-weight: 600;
+            border-top: 1px dashed #cdd9ea;
+            padding-top: 12px;
+            font-size: 0.9rem;
+            color: #2c4a6e;
+        }
+
+        .section-title {
+            font-weight: 700;
+            background: #f4f8fc;
+            padding: 9px 20px;
+            margin: 6px 0 0 0;
+            border-left: 5px solid #1a6ac7;
+            font-size: 0.95rem;
+            color: #0f3b64;
+            letter-spacing: 0.2px;
+        }
+
+        .pay-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 6px;
+        }
+
+        .pay-table td {
+            padding: 9px 18px;
+            border-bottom: 1px solid #eaf0f7;
+            font-size: 0.9rem;
+        }
+
+        .pay-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+            width: 130px;
+        }
+
+        .total-row-bg {
+            background: #f7fafd;
+            font-weight: 800;
+            border-top: 2px solid #c9dae9;
+            border-bottom: 2px solid #c9dae9;
+        }
+
+        .net-panel {
+            background: linear-gradient(135deg, #eaf3fc, #dce9f7);
+            margin: 10px 30px 20px 30px;
+            padding: 18px 26px;
+            border-radius: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            border: 1px solid #c5d8ee;
+        }
+
+        .net-label {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #1c4468;
+        }
+
+        .net-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #043450;
+            letter-spacing: -0.5px;
+        }
+
+        .employer-table-small {
+            margin: 8px 30px 20px 30px;
+            border: 1px solid #dce5ef;
+            width: auto;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .employer-table-small td {
+            padding: 10px 24px;
+            border: 1px solid #dee6f0;
+            text-align: right;
+        }
+
+        .sign-row {
+            margin: 20px 30px 24px 30px;
+            padding-top: 16px;
+            border-top: 2px dashed #a3bbd4;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #3f5570;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px 10px 30px;
+            }
+
+            .card-panel {
+                padding: 20px 16px;
+                border-radius: var(--radius-xl);
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                gap: 8px;
+            }
+
+            h1 i {
+                padding: 10px;
+                font-size: 1rem;
+                border-radius: 14px;
+            }
+
+            .subtitle {
+                font-size: 0.85rem;
+                margin-bottom: 20px;
+            }
+
+            .drop-zone {
+                padding: 28px 14px;
+                border-radius: var(--radius-lg);
+            }
+
+            .drop-zone i {
+                font-size: 1.5rem;
+            }
+
+            .file-label-btn {
+                padding: 11px 24px;
+                font-size: 0.9rem;
+            }
+
+            .preview-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .stats-row {
+                gap: 10px;
+            }
+
+            .stat-badge {
+                padding: 12px 16px;
+            }
+
+            .stat-number {
+                font-size: 1.6rem;
+            }
+
+            .btn {
+                padding: 11px 20px;
+                font-size: 0.85rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4px 12px;
+            }
+
+            .payslip-pro {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flex-between {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+     
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 20px 12px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #5a7394;
+            letter-spacing: 0.2px;
+        }
+
+
+
+
+        footer a {
+            color: var(--blue-600);
+            font-weight: 700;
+            text-decoration: none;
+            position: relative;
+            transition: all var(--transition);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue-500), var(--blue-400));
+            border-radius: 4px;
+            transition: width var(--transition);
+        }
+
+        footer a:hover {
+            color: var(--blue-700);
+            background: rgba(26, 106, 199, 0.06);
+        }
+
+        footer a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            footer {
+                padding: 20px 12px 10px;
+                font-size: 0.8rem;
+            }
+
+            footer div {
+                padding: 12px 20px;
+                border-radius: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            footer {
+                padding: 16px 8px 8px;
+                font-size: 0.75rem;
+            }
+
+            footer div {
+                padding: 10px 16px;
+                border-radius: 30px;
+                width: 90%;
+            }
+        }
+
+        img{
+            width: 5%;
+            border-radius: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card-panel">
+            <h1><img src="assets/logo.jpeg" alt=""> K&D Pay Slip System· </h1>
+            <div class="subtitle">Auto-generate individual payslips with advanced fields.</div>
+            <div class="drop-zone" id="dropZone">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h4>Drag & drop Excel file (.xlsx, .xls)</h4>
+                <p>or</p>
+                <input type="file" id="fileExcel" class="file-input" accept=".xlsx, .xls, .csv" style="display: none;">
+                <label for="fileExcel" class="file-label-btn"> Browse File</label>
+                <p><span class="sample-link" id="sampleTemplateBtn"><i class="fas fa-download"></i> Download Excel
+                        template</span></p>
+            </div>
+
+            <div class="progress-panel" id="progressPanel">
+                <h3><i class="fas fa-cogs"></i> Generating pay slips...</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-badge"><span class="stat-number" id="totalEmployeesStat">0</span><br><span
+                            class="stat-label">Employees</span></div>
+                    <div class="stat-badge"><span class="stat-number" id="generatedCountStat">0</span><br><span
+                            class="stat-label">PDFs Ready</span></div>
+                </div>
+                <div id="actionArea" style="display: none;">
+                    <div class="btn-group">
+                        <button class="btn btn-success" id="zipDownloadBtn"><i class="fas fa-file-archive"></i> Download
+                            All (ZIP)</button>
+                        <button class="btn btn-outline" id="resetProcessBtn"><i class="fas fa-sync-alt"></i> New
+                            File</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="employeePreviewArea">
+                <span> </span><br>
+                <h3><i class="fas fa-user-circle"></i> Employee Preview & Status</h3>
+                <div class="preview-grid" id="employeeGrid"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="renderRoot" class="hidden-render-area"></div>
+
+    <script>
+        // ──────────────────────────────────────────────
+        // GLOBALS
+        let employeesMaster = [];
+        let pdfBlobsStore = [];
+
+
+        // ──────────────────────────────────────────────
+        // Format currency with thousand separators (LKR)
+        function formatCurrency(value) {
+            if (value == null || isNaN(value)) return '0.00';
+            return Number(value).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        // ──────────────────────────────────────────────
+        // Convert month label to "Month Year" format
+        function formatMonthDisplay(input) {
+            if (input == null || input === '') return '';
+
+            // 1. If it's a Date object
+            if (input instanceof Date && !isNaN(input)) {
+                return input.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+            }
+
+            // 2. If it's a number (Excel serial date)
+            if (typeof input === 'number') {
+                // Excel's epoch: 1899-12-30. Use the XLSX utility if available, else manual.
+                // days from 1899-12-30 to 1970-01-01 = 25569
+                const jsDate = new Date((input - 25569) * 86400 * 1000);
+                // Format as "Month Year"
+                return jsDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+            }
+
+            // 3. If it's a string, try the existing pattern (MAR-26, etc.)
+            const s = String(input).trim().toUpperCase();
+            const parts = s.match(/^([A-Z]{3})[-\s\/](\d{2})$/);
+            if (parts) {
+                const months = {
+                    JAN: 'January', FEB: 'February', MAR: 'March', APR: 'April',
+                    MAY: 'May', JUN: 'June', JUL: 'July', AUG: 'August',
+                    SEP: 'September', OCT: 'October', NOV: 'November', DEC: 'December'
+                };
+                const m = months[parts[1]];
+                if (m) {
+                    const year = 2000 + parseInt(parts[2], 10);
+                    return `${m} ${year}`;
+                }
+            }
+
+            // 4. Try parsing as a general date string (e.g. "2026-03-01")
+            const parsed = new Date(s);
+            if (!isNaN(parsed)) {
+                return parsed.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+            }
+
+            // 5. Fallback – return the original input as a string
+            return String(input);
+        }
+
+        // ──────────────────────────────────────────────
+        // SAMPLE EXCEL (includes Company column and month)
+        document.getElementById('sampleTemplateBtn').addEventListener('click', () => {
+            const sampleRows = [
+                ['Company', 'EmployeeNo', 'Name', 'Designation', 'Month', 'No of W. Days', 'No Pay Days', 'Basic',
+                    'BudgetAllowance', 'FixedAllowance', 'OvertimePay', 'Incentive', 'AttendanceAllowance',
+                    'FestivalAdvance', 'VehicleAllowance', 'SalaryAdvance', 'Telephone', 'PAYE',
+                    'LeaveDeduction', 'StaffLoan', 'EPF 8%', 'EPF 12%', 'ETF 3%', 'Welfare'
+                ],
+                ['K&D MANAGEMENT SERVICES (PVT) LTD.', 'E001', 'H M V Shehan Herath', 'Recovery Officer', 'MAR-26', '30', '0', '45000', '5000', '3000',
+                    '0', '2000', '1500', '2500', '1800', '0', '500', '3200', '0', '1500', '3600', '5400', '1350', '200'
+                ],
+                ['K&D MANAGEMENT SERVICES (PVT) LTD.', 'E002', 'Nimal Perera', 'Field Officer', 'MAR-26', '28', '5.5', '38000', '4000', '2500', '2750',
+                    '1500', '1200', '1000', '1200', '1000', '300', '2800', '0', '1000', '3040', '4560', '1140', '150'
+                ],
+                ['K&D MANAGEMENT SERVICES (PVT) LTD.', 'E003', 'Kamala Vithanage', 'Admin Assistant', 'MAR-26', '30', '0', '32000', '3500', '2000', '0',
+                    '1000', '1200', '800', '900', '0', '200', '2100', '0', '800', '2560', '3840', '960', '100'
+                ]
+            ];
+            const ws = XLSX.utils.aoa_to_sheet(sampleRows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "PayrollData");
+            XLSX.writeFile(wb, "payroll_sample_advanced.xlsx");
+        });
+
+        // ──────────────────────────────────────────────
+        // FILE HANDLING
+        document.getElementById('fileExcel').addEventListener('change', handleExcelUpload);
+        const dropZone = document.getElementById('dropZone');
+        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file && (file.name.endsWith('.xlsx') || file.name.endsWith('.xls') || file.name.endsWith('.csv'))) {
+                document.getElementById('fileExcel').files = e.dataTransfer.files;
+                handleExcelUpload({ target: { files: [file] } });
+            } else {
+                alert("Please upload .xlsx, .xls, or .csv file");
+            }
+        });
+
+        async function handleExcelUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const progressPanel = document.getElementById('progressPanel');
+            progressPanel.style.display = 'block';
+            document.getElementById('actionArea').style.display = 'none';
+            try {
+                const workbookData = await readExcelAsync(file);
+                employeesMaster = parseExcelToEmployees(workbookData);
+                document.getElementById('totalEmployeesStat').innerText = employeesMaster.length;
+                renderEmployeePreview(employeesMaster);
+                await generateAllPdfsSequential(employeesMaster);
+            } catch (err) {
+                alert("Error while processing file: " + err.message);
+                console.error(err);
+            }
+        }
+
+        function readExcelAsync(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+                        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+                        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+                        resolve(rows);
+                    } catch (err) { reject(err); }
+                };
+                reader.onerror = reject;
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        function findColIndex(headers, keywords) {
+            for (let i = 0; i < headers.length; i++) {
+                const h = String(headers[i] || "").trim().toLowerCase().replace(/\s/g, '');
+                for (let kw of keywords) {
+                    if (h.includes(kw.toLowerCase().replace(/\s/g, ''))) return i;
+                }
+            }
+            return -1;
+        }
+
+        function getCell(row, idx) {
+            if (idx === -1 || idx >= row.length) return "";
+            return row[idx];
+        }
+
+        function parseExcelToEmployees(rows) {
+            if (!rows || rows.length < 2) return [];
+            const headers = rows[0].map(cell => String(cell || "").trim());
+            const col = {
+                company: findColIndex(headers, ["company", "company name", "employer"]),
+                empNo: findColIndex(headers, ["employeeno", "employee no", "emp no", "no", "id"]),
+                name: findColIndex(headers, ["name", "employee name", "full name"]),
+                designation: findColIndex(headers, ["designation", "position", "role"]),
+                month: findColIndex(headers, ["month", "pay period"]),
+                daysWorked: findColIndex(headers, ["noofw.days", "no of w days", "working days", "noofworkingdays", "days worked"]),
+                noPayDays: findColIndex(headers, ["nopaydays", "no pay days", "unpaid days", "leave days"]),
+                basic: findColIndex(headers, ["basic", "basic pay"]),
+                budgetAllow: findColIndex(headers, ["budgetallowance", "budget allowance"]),
+                fixedAllow: findColIndex(headers, ["fixedallowance", "fixed allowance"]),
+                overtimePay: findColIndex(headers, ["overtimepay", "overtime pay"]),
+                incentive: findColIndex(headers, ["incentive"]),
+                attendAllow: findColIndex(headers, ["attendanceallowance", "attendance allowance"]),
+                festivalAdvance: findColIndex(headers, ["festivaladvance", "festival advance"]),
+                vehicleAllow: findColIndex(headers, ["vehicleallowance", "vehicle allowance"]),
+                salaryAdvance: findColIndex(headers, ["salaryadvance", "salary advance"]),
+                telephone: findColIndex(headers, ["telephone"]),
+                paye: findColIndex(headers, ["paye", "payee", "tax"]),
+                leaveDed: findColIndex(headers, ["leavededuction", "leave deduction"]),
+                staffLoan: findColIndex(headers, ["staffloan", "staff loan"]),
+                epf8: findColIndex(headers, ["epf8", "epf 8%"]),
+                epf12: findColIndex(headers, ["epf12", "epf 12%"]),
+                etf: findColIndex(headers, ["etf", "etf 3%"]),
+                welfare: findColIndex(headers, ["welfare"])
+            };
+
+            if (col.company !== -1 && rows.length > 1) {
+                const firstRowCompany = getCell(rows[1], col.company);
+                if (firstRowCompany) companyName = String(firstRowCompany).trim();
+            }
+
+            const employees = [];
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                if (!row || row.length === 0 || (row.length === 1 && !row[0])) continue;
+                const emp = {
+                    company: getCell(row, col.company) || `EMP${i}`,
+                    empNo: getCell(row, col.empNo) || `EMP${i}`,
+                    name: getCell(row, col.name) || "Unknown",
+                    designation: getCell(row, col.designation) || "Staff",
+                    month: formatMonthDisplay(getCell(row, col.month)) || formatMonthDisplay(currentMonthLabel),
+                    daysWorked: parseFloat(getCell(row, col.daysWorked)) || 30,
+                    noPayDays: parseFloat(getCell(row, col.noPayDays)) || 0,
+                    basic: parseFloat(getCell(row, col.basic)) || 0,
+                    budgetAllow: parseFloat(getCell(row, col.budgetAllow)) || 0,
+                    fixedAllow: parseFloat(getCell(row, col.fixedAllow)) || 0,
+                    overtimePay: parseFloat(getCell(row, col.overtimePay)) || 0,
+                    incentive: parseFloat(getCell(row, col.incentive)) || 0,
+                    attendAllow: parseFloat(getCell(row, col.attendAllow)) || 0,
+                    festivalAdvance: parseFloat(getCell(row, col.festivalAdvance)) || 0,
+                    vehicleAllow: parseFloat(getCell(row, col.vehicleAllow)) || 0,
+                    salaryAdvance: parseFloat(getCell(row, col.salaryAdvance)) || 0,
+                    telephone: parseFloat(getCell(row, col.telephone)) || 0,
+                    paye: parseFloat(getCell(row, col.paye)) || 0,
+                    leaveDed: parseFloat(getCell(row, col.leaveDed)) || 0,
+                    staffLoan: parseFloat(getCell(row, col.staffLoan)) || 0,
+                    epf8: parseFloat(getCell(row, col.epf8)) || 0,
+                    epf12: parseFloat(getCell(row, col.epf12)) || 0,
+                    etf: parseFloat(getCell(row, col.etf)) || 0,
+                    welfare: parseFloat(getCell(row, col.welfare)) || 0
+                };
+
+                emp.totalEarnings = emp.basic + emp.budgetAllow + emp.fixedAllow + emp.overtimePay + emp.incentive +
+                    emp.attendAllow + emp.vehicleAllow;
+                emp.totalDeductions = emp.salaryAdvance + emp.festivalAdvance + emp.telephone + emp.paye + emp.leaveDed +
+                    emp.staffLoan + emp.epf8 + emp.welfare;
+                emp.netSalary = emp.totalEarnings - emp.totalDeductions;
+                emp.employerEpf12 = emp.epf12;
+                emp.employerEtf = emp.etf;
+                emp.employerTotal = emp.employerEpf12 + emp.employerEtf;
+
+                employees.push(emp);
+            }
+            if (employees.length > 0 && employees[0].month) currentMonthLabel = employees[0].month;
+            return employees;
+        }
+
+        function renderEmployeePreview(employees) {
+            const grid = document.getElementById('employeeGrid');
+            grid.innerHTML = "";
+            employees.forEach((emp, idx) => {
+                const card = document.createElement('div');
+                card.className = 'emp-card';
+                card.innerHTML = `
+                <div class="emp-name">${escapeHtml(emp.name)}</div>
+                <div class="emp-id">${emp.empNo} · ${escapeHtml(emp.designation)}</div>
+                <div class="badge-status">
+                    <span class="net-badge">Net: LKR ${formatCurrency(emp.netSalary)}</span>
+                    <span class="pdf-badge" id="pdfStatusBadge_${idx}"><i class="fas fa-spinner fa-pulse"></i> Pending</span>
+                </div>
+            `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateStatusIcon(idx, statusReady) {
+            const span = document.getElementById(`pdfStatusBadge_${idx}`);
+            if (span) {
+                if (statusReady) {
+                    span.innerHTML = '<i class="fas fa-check-circle" style="color:#155e3f;"></i> PDF Ready';
+                    span.style.color = '#155e3f';
+                } else {
+                    span.innerHTML = '<i class="fas fa-file-pdf" style="color:#b45353;"></i> Generating...';
+                    span.style.color = '#b45353';
+                }
+            }
+        }
+
+        async function generateAllPdfsSequential(employees) {
+            pdfBlobsStore = [];
+            const total = employees.length;
+            document.getElementById('generatedCountStat').innerText = "0";
+            document.getElementById('progressFill').style.width = "0%";
+            let successCount = 0;
+
+            for (let i = 0; i < total; i++) {
+                updateStatusIcon(i, false);
+                try {
+                    const blob = await generatePdfBlobFromEmployee(employees[i]);
+                    pdfBlobsStore.push({
+                        filename: `payslip_${employees[i].empNo}_${employees[i].name.replace(/\s/g, '_')}_${currentMonthLabel}.pdf`,
+                        blob: blob,
+                        empNo: employees[i].empNo,
+                        name: employees[i].name
+                    });
+                    updateStatusIcon(i, true);
+                    successCount++;
+                } catch (err) {
+                    console.error(`PDF generation failed for ${employees[i].name} (#${i + 1}):`, err);
+                    updateStatusIcon(i, false);
+                }
+                const progress = ((i + 1) / total) * 100;
+                document.getElementById('progressFill').style.width = `${progress}%`;
+                document.getElementById('generatedCountStat').innerText = i + 1;
+                await delay(80);
+            }
+
+            if (successCount === 0) {
+                alert("All PDFs failed to generate. Check the console (F12) for errors. Ensure html2canvas and jspdf are loaded.");
+            } else if (successCount < total) {
+                console.warn(`${total - successCount} PDF(s) failed out of ${total}.`);
+            }
+            document.getElementById('actionArea').style.display = 'block';
+        }
+
+        function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+        async function generatePdfBlobFromEmployee(emp) {
+            const htmlString = buildPayslipHtml(emp);
+            const container = document.createElement('div');
+            container.style.width = '800px';
+            container.style.position = 'absolute';
+            container.style.left = '-9999px';
+            container.style.top = '0';
+            container.style.zIndex = '-1';
+            container.innerHTML = htmlString;
+            document.body.appendChild(container);
+
+            await delay(200);
+
+            try {
+                const canvas = await html2canvas(container, {
+                    scale: 2.5,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    allowTaint: false,
+                    useCORS: false
+                });
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({ orientation: 'portrait', unit: 'px', format: [800, 1120] });
+                const imgData = canvas.toDataURL('image/png');
+                pdf.addImage(imgData, 'PNG', 0, 0, 800, 1120);
+                const pdfBlob = pdf.output('blob');
+                return pdfBlob;
+            } finally {
+                if (container && container.parentNode) {
+                    document.body.removeChild(container);
+                }
+            }
+        }
+
+        function buildPayslipHtml(emp) {
+            const monthDisplay = formatMonthDisplay(emp.month || currentMonthLabel);
+            const totalForEpfBase = emp.basic + emp.budgetAllow + emp.fixedAllow;
+            return `
+            <div class="payslip-pro">
+                <div class="ps-header">
+                    <div class="flex-between">
+                        <div class="company">${escapeHtml(emp.company)}</div>
+                        <div class="month-badge">${escapeHtml(emp.month)}</div>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item"><span class="label">Employee No:</span> <span class="value">${emp.empNo}</span></div>
+                        <div class="info-item"><span class="label">Name:</span> <span class="value">${escapeHtml(emp.name)}</span></div>
+                        <div class="info-item"><span class="label">Designation:</span> <span class="value">${escapeHtml(emp.designation)}</span></div>
+                    </div>
+                    <div class="work-stats">
+                        <span>Working Days: ${emp.daysWorked}</span>
+                        <span>No Pay Days: ${emp.noPayDays.toFixed(1)}</span>
+                    </div>
+                </div>
+                <div class="section-title">EARNINGS & ALLOWANCES</div>
+                <table class="pay-table">
+                    <tr><td>Basic Pay</td><td>${formatCurrency(emp.basic)}</td></tr>
+                    <tr><td>Budget Allowance</td><td>${formatCurrency(emp.budgetAllow)}</td></tr>
+                    <tr><td>Fixed Allowance</td><td>${formatCurrency(emp.fixedAllow)}</td></tr>
+                    <tr><td>Overtime Pay</td><td>${formatCurrency(emp.overtimePay)}</td></tr>
+                    <tr><td>Incentive</td><td>${formatCurrency(emp.incentive)}</td></tr>
+                    <tr><td>Attendance Allowance</td><td>${formatCurrency(emp.attendAllow)}</td></tr>
+                    <tr><td>Vehicle Allowance</td><td>${formatCurrency(emp.vehicleAllow)}</td></tr>
+                    <tr class="total-row-bg"><td><strong>Gross Earnings</strong></td><td><strong>${formatCurrency(emp.totalEarnings)}</strong></td></tr>
+                    <tr><td style="font-weight:500;">Total for EPF/ETF Base</td><td>${formatCurrency(totalForEpfBase)}</td></tr>
+                </table>
+                <div class="section-title" style="margin-top:10px;">DEDUCTIONS</div>
+                <table class="pay-table">
+                    <tr><td>Salary Advance</td><td>${formatCurrency(emp.salaryAdvance)}</td></tr>
+                    <tr><td>Festival Advance</td><td>${formatCurrency(emp.festivalAdvance)}</td></tr>
+                    <tr><td>Telephone</td><td>${formatCurrency(emp.telephone)}</td></tr>
+                    <tr><td>PAYE (Tax)</td><td>${formatCurrency(emp.paye)}</td></tr>
+                    <tr><td>Leave Deduction</td><td>${formatCurrency(emp.leaveDed)}</td></tr>
+                    <tr><td>Staff Loan</td><td>${formatCurrency(emp.staffLoan)}</td></tr>
+                    <tr><td>EPF 8% (Employee)</td><td>${formatCurrency(emp.epf8)}</td></tr>
+                    <tr><td>Welfare</td><td>${formatCurrency(emp.welfare)}</td></tr>
+                    <tr class="total-row-bg"><td><strong>Total Deductions</strong></td><td><strong>${formatCurrency(emp.totalDeductions)}</strong></td></tr>
+                </table>
+                <div class="net-panel">
+                    <span class="net-label">NET SALARY (Balance Pay)</span>
+                    <span class="net-amount">LKR ${formatCurrency(emp.netSalary)}</span>
+                </div>
+                <div class="section-title">EMPLOYER CONTRIBUTIONS</div>
+                <table class="employer-table-small">
+                    <tr><td style="text-align:left;">EPF 12%</td><td>${formatCurrency(emp.employerEpf12)}</td></tr>
+                    <tr><td style="text-align:left;">ETF 3%</td><td>${formatCurrency(emp.employerEtf)}</td></tr>
+                    <tr style="background:#f2f6fc;"><td><strong>Total Employer Cost</strong></td><td><strong>${formatCurrency(emp.employerTotal)}</strong></td></tr>
+                </table>
+                <div class="sign-row">
+                    <span>Employee Signature: ______________________</span>
+                    <span>Authorized Sign: ______________________</span>
+                </div>
+                <div style="font-size:10px; text-align:center; padding:8px; border-top:1px solid #e2e8f0; color:#6b7f99;">* This is a computer generated payslip</div>
+            </div>
+        `;
+        }
+
+        function escapeHtml(str) {
+            const s = String(str == null ? '' : str);
+            return s.replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // ──────────────────────────────────────────────
+        // ZIP DOWNLOAD
+        document.getElementById('zipDownloadBtn').addEventListener('click', async () => {
+            if (pdfBlobsStore.length === 0) { alert("No PDFs ready"); return; }
+            const zip = new JSZip();
+            for (let item of pdfBlobsStore) {
+                if (item && item.blob) zip.file(item.filename, item.blob);
+            }
+            const zipBlob = await zip.generateAsync({ type: 'blob' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(zipBlob);
+            link.download = `payslips_${currentMonthLabel}.zip`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        });
+
+        // ──────────────────────────────────────────────
+        // RESET
+        document.getElementById('resetProcessBtn').addEventListener('click', () => {
+            document.getElementById('fileExcel').value = '';
+            document.getElementById('progressPanel').style.display = 'none';
+            document.getElementById('employeeGrid').innerHTML = '';
+            pdfBlobsStore = [];
+            employeesMaster = [];
+            companyName = "K&D MANAGEMENT SERVICES (PVT) LTD.";
+            currentMonthLabel = "MAR-26";
+            document.getElementById('actionArea').style.display = 'none';
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('totalEmployeesStat').innerText = '0';
+            document.getElementById('generatedCountStat').innerText = '0';
+        });
+    </script>
+</body>
+<footer>
+    <div> 🇱🇰 © 2026 <a href="https://influxyn.online">INFLUXYN</a> by YAGI Influx Solutions. All Rights Reserved.</div>
+</footer>
+
+</html>
